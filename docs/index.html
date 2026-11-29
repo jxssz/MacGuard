@@ -210,8 +210,8 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
   </div>
 
   <figure class="shot rv">
-    <img src="assets/shot-overview.webp" alt="进程守护 MacGuard 概览页真实截图 — 健康三指标、内存构成与 CPU 占用前五" width="2200" height="1440" fetchpriority="high">
-    <figcaption><b>真实截图 · 概览页</b> —— 作者机器实测：健康三指标全绿（swap 0 GB、可用内存 78%、未降频），内存五段构成与 CPU 前五一屏看清；状态栏显示「上次清理 70 个 · 释放 470 MB · 持续抑制中」。</figcaption>
+    <img src="assets/shot-overview.webp" alt="进程守护 MacGuard 概览页截图 — 健康三指标、内存构成与 CPU 占用前五" width="2200" height="1440" fetchpriority="high">
+    <figcaption>健康三指标全绿（swap 0 GB、可用内存 78%、未降频），内存五段构成与 CPU 前五一屏看清；状态栏显示「上次清理 70 个 · 释放 470 MB · 持续抑制中」。</figcaption>
   </figure>
 </div></div>
 
@@ -244,8 +244,6 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
 </div></section>
 
 <section id="shots"><div class="wrap">
-  <h2>真实<span class="grad-text">界面</span></h2>
-  <p class="lead">以下全部为作者机器上的真实截图（Apple M2 · macOS 27.2.1），未做任何修饰。截图时机器上正堆积着 70 个系统服务实例，持续抑制每分钟自动清理一次。</p>
   <div class="gal">
     <figure class="gcard rv"><img src="assets/shot-services.webp" alt="进程守护 系统服务页截图 — SetStoreUpdateService 48 个实例、MTLCompilerService 22 个实例，均已堆积" loading="lazy" width="2200" height="1440"><div class="cap"><h3>🧩 系统服务 — 堆积无所遁形</h3><p>两类堆积服务单独计数、标红警告：截图里 SetStoreUpdateService 已攒了 48 个实例、MTLCompilerService 22 个，合计 70 个——这就是风扇和发热的源头。</p></div></figure>
     <figure class="gcard rv rv-d1"><img src="assets/shot-overview.webp" alt="进程守护 概览页截图 — 健康三指标与内存构成" loading="lazy" width="2200" height="1440"><div class="cap"><h3>📊 概览 — 三盏灯看健康</h3><p>内存够不够用、系统评估可用内存、散热与降频，三项各配判定依据与通俗解释；下面是内存五段构成和 CPU 占用前五，不用看懂曲线也能判断机器状态。</p></div></figure>
