@@ -27,7 +27,7 @@
   </g>
   <text x="310" y="150" font-size="76" font-weight="800" fill="#FFFFFF">进程守护</text>
   <text x="314" y="198" font-size="30" font-weight="600" letter-spacing="8" fill="#7DD3FC">PROCESS GUARD</text>
-  <text x="314" y="248" font-size="25" fill="#CBD5E1">专治 macOS 系统服务进程堆积的菜单栏监控面板</text>
+  <text x="314" y="248" font-size="25" fill="#CBD5E1">自动清理堆积进程 · 防内存过载 · 压住发热与风扇</text>
   <g font-size="20" font-weight="600">
     <rect x="314" y="278" width="150" height="38" rx="19" fill="#0EA5E9"/>
     <text x="389" y="304" fill="#FFFFFF" text-anchor="middle">macOS 14+</text>
