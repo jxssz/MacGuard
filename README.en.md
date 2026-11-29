@@ -8,7 +8,7 @@
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-333333?style=for-the-badge&logo=apple&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-5.9-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI%20%2B%20AppKit-0A84FF?style=for-the-badge&logo=swift&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.0-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![On-device](https://img.shields.io/badge/data-on--device%20only-brightgreen?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/jxssz/MacGuard?style=for-the-badge&logo=github)
@@ -207,7 +207,7 @@ open "进程守护.app"
 What `build.sh` does:
 
 1. Compiles the four source files (`MacGuardApp.swift`, `Metrics.swift`, `Monitor.swift`, `ContentView.swift`) with `swiftc -O`
-2. Assembles the standard `进程守护.app` bundle layout and generates `Info.plist` (bundle ID `local.jinxiao.processguard`, version 2.0, `LSUIElement` menu-bar app)
+2. Assembles the standard `进程守护.app` bundle layout and generates `Info.plist` (bundle ID `local.jinxiao.processguard`, version 1.0, `LSUIElement` menu-bar app)
 3. Copies in `AppIcon.icns` and `menubar-icon.svg`
 4. Ad-hoc signs the bundle (`codesign --sign -`)
 
@@ -287,7 +287,6 @@ No. Cleanup is strictly limited to `SetStoreUpdateService` and `MTLCompilerServi
 - **Rebound after cleanup is normal**: both services are respawned on demand; cleanup keeps the pile low, it does not disable the services. For a permanently low count, enable Persistent guard
 - **Apple silicon only**: the build target is hard-coded to arm64; Intel machines need the `-target` in `build.sh` adjusted
 - **Health-script entry** (`Monitor.runScript()`) currently points at a script path on the author's own machine and is unavailable elsewhere — a personal feature yet to be factored out
-- The version shown in Settings → About (1.0) disagrees with `Info.plist` (2.0); `Info.plist` is authoritative
 
 ---
 
