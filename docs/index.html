@@ -59,12 +59,12 @@
 <style>
 :root{--bg:#050810;--panel:rgba(255,255,255,.04);--line:rgba(255,255,255,.09);--txt:#F1F5F9;--mut:#94A3B8;--teal:#2DD4BF;--blue:#60A5FA;--sky:#7DD3FC;--red:#F87171;--orange:#FB923C;--green:#34D399}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:84px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--sky);text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
 .grad-text{background:linear-gradient(92deg,#5EEAD4 0%,#7DD3FC 48%,#A78BFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,8,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(5,8,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:12px;height:62px}
 .nav img{width:32px;height:32px}
 .nav b{font-size:17px;letter-spacing:.5px}
@@ -79,8 +79,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,8,16,.72
 .btn-g{background:var(--panel);border-color:var(--line);color:var(--txt)}
 .btn-g:hover{border-color:rgba(45,212,191,.6);transform:translateY(-2px)}
 .btn-s{padding:9px 20px;font-size:14px;border-radius:10px}
-.hero{padding:158px 0 40px;text-align:center;position:relative}
+.hero{padding:72px 0 40px;text-align:center;position:relative}
+.orbs{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
 .orb1{width:560px;height:560px;background:rgba(45,212,191,.20);top:-160px;left:-120px}
 .orb2{width:520px;height:520px;background:rgba(99,102,241,.22);top:-80px;right:-140px}
 .orb3{width:420px;height:420px;background:rgba(244,114,182,.10);top:340px;left:38%}
@@ -190,7 +192,7 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
 </div></header>
 
 <div class="hero"><div class="wrap">
-  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
   <span class="badge"><i></i>免费开源 · MIT License · 全本地运行</span>
   <h1>让 Mac 不再<br><span class="grad-text">发烫、狂转、卡顿</span></h1>
   <div class="en">PROCESS GUARD · MACGUARD FOR MACOS</div>
