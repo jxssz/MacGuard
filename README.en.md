@@ -37,6 +37,7 @@
 - [Build & run](#-build--run)
 - [Usage notes](#-usage-notes)
 - [Project structure](#-project-structure)
+- [FAQ](#-faq)
 - [Known limitations](#-known-limitations)
 - [License](#-license)
 
@@ -250,6 +251,34 @@ Launch with arguments to open a specific pane or state (mainly for debugging and
 | `makeicon.swift` | Icon-making helper (not part of the app build) |
 | `maskicon.swift` | Icon-cropping helper (not part of the app build) |
 | `ICON_REPLACEMENT_REPORT.md` | Delivery report of one icon replacement |
+
+---
+
+## ❓ FAQ
+
+### Why is my Mac's fan so loud and the body overheating?
+
+One common cause is piled-up system processes: as they accumulate, memory fills up, the system starts swapping and compressing memory, CPU and memory pressure climb together — and you get heat, loud fans, thermal throttling and stutter. Open Process Guard's Services pane: if the two services are flagged red, that's your culprit. Clean once, or enable Persistent guard.
+
+### What is MTLCompilerService? Why are there so many of them?
+
+It is Metal's GPU shader compilation service, shared by WindowServer, browsers and everything that draws with the GPU. The catch: it spawns a new process per connection and never reclaims it, so dozens pile up over time. One is harmless; a pile is a burden. Killing the pile is safe — macOS respawns it on demand.
+
+### What is SetStoreUpdateService? Can I kill it?
+
+It is the CascadeSets / Biome semantic indexing service behind Spotlight semantic search and Siri suggestions — same spawn-per-connection, never-reclaimed pattern. Yes, you can kill the piled-up instances: the service itself is restarted by the system on demand, and no index files are deleted.
+
+### My Mac's memory is almost full and swap usage is high — what can I do?
+
+Start with the three health checks on Process Guard's Overview pane: swap above 0 means RAM already ran out and spilled to disk. Besides quitting heavy apps, check for invisible system-process pile-ups — they are not in your open-apps list, so quitting apps never touches them.
+
+### The processes came back after cleanup — did it fail?
+
+No. launchd respawns both services on demand whenever something connects; that is normal. Process Guard fights the *runaway pile-up*: bringing the count from dozens back to single digits and keeping it low — not holding it at zero forever. Persistent guard patrols every minute and cleans automatically over the threshold.
+
+### Will cleanup kill other processes or delete my files?
+
+No. Cleanup is strictly limited to `SetStoreUpdateService` and `MTLCompilerService` child processes. It never ends user apps, never deletes files, never changes system settings, and runs fully on-device with no networking and no uploads.
 
 ---
 
