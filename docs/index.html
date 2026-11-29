@@ -218,11 +218,7 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
 <section id="problem"><div class="wrap">
   <h2>它解决什么<span class="grad-text">问题</span></h2>
   <p class="lead">macOS 有两个系统服务是「每来一条连接就新起一个进程、用完不回收」的，正常时只有几个，堆积时能攒到几十个，混在活动监视器的系统进程里根本看不出来。</p>
-  <table class="rv">
-    <tr><th>服务</th><th>所属框架</th><th>干什么的</th></tr>
-    <tr><td><code>SetStoreUpdateService</code></td><td>CascadeSets.framework</td><td>Biome 语义索引，支撑 Spotlight 语义搜索、Siri 建议、App Intents</td></tr>
-    <tr><td><code>MTLCompilerService</code></td><td>Metal.framework</td><td>GPU 着色器编译，WindowServer、浏览器等所有 GPU 绘制共用</td></tr>
-  </table>
+  
   <div style="height:22px"></div>
   <div class="steps rv">
     <div class="step"><b>🧩 进程堆积</b>越攒越多</div><div class="arrow">→</div>
