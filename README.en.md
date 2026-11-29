@@ -17,7 +17,9 @@
 
 </div>
 
-> 🛡️ A menu-bar macOS system monitor built around one overlooked problem: **child processes spawned on demand by system frameworks quietly pile up**.
+> 🛡️ **Core job: automatically fix the slowdowns, heat and fan noise caused by piled-up processes.**
+>
+> Some system service processes accumulate without limit, quietly eating memory and pushing load up — by the time you notice, the Mac is lagging, hot, and the fans are screaming. Process Guard watches them from the menu bar and **cleans them up automatically** before the pile gets out of hand, preventing memory overload from dragging the machine down.
 >
 > Everything is collected on-device. **No networking, no uploads.** Cleanup only ends piled-up system child processes — no files deleted, no settings changed.
 
@@ -51,7 +53,11 @@ Two macOS services spawn a brand-new process for every connection and never recl
 
 A healthy system has a few of each. A piled-up system can have dozens, each holding memory and a slot in the process table. They belong to no third-party app, they blend into the sea of system processes in Activity Monitor, and nothing tells you "this pile is safe to clear".
 
-Process Guard counts that pile **separately**, labels it, clears it in one click, and can optionally keep it down with a per-minute guard. macOS respawns the services on demand afterwards — that is by design. This app fights the *pile-up*, it does not disable the services.
+The cost of a pile-up is a chain reaction:
+
+**More and more processes → memory fills up, swap and compression kick in → CPU and memory pressure climb → the body heats up → fans spin up and thermal throttling hits → the whole machine stutters.**
+
+Process Guard counts that pile **separately**, labels it, and — with Persistent guard enabled — patrols every minute and cleans automatically over the threshold, no babysitting required. macOS respawns the services on demand afterwards — that is by design. This app fights the *runaway pile-up*, it does not disable the services: keep the count low and memory never fills up, so the heat and the fans never get triggered.
 
 ---
 
@@ -84,6 +90,12 @@ Process Guard counts that pile **separately**, labels it, clears it in one click
 ---
 
 ## 🚀 Features
+
+### 🤖 Core: automatic handling
+
+- **Persistent guard (auto cleanup)**: checks every minute and cleans automatically once the pile exceeds 4 — pressing the pile down *before* memory fills up and the machine heats up, with zero manual intervention
+- **Two-pass sweep + 6-second recheck**: designed around launchd's instant respawn, so a cleanup is verifiable, not theater (see "How cleanup works")
+- **Manual fallback**: one-click cleanup from the menu bar or ⌘K at any time; the three health checks on the Overview pane show at a glance whether memory is overloaded or the CPU is already throttled
 
 ### 📊 Overview
 
