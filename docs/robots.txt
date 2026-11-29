@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jxssz.github.io/MacGuard/sitemap.xml
