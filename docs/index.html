@@ -123,6 +123,28 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(5,8,16,.72
 .st-g{background:rgba(52,211,153,.16);color:var(--green)}
 .tgl{width:44px;height:25px;border-radius:999px;background:linear-gradient(90deg,#14B8A6,#3B82F6);position:relative;flex:none}
 .tgl:after{content:"";position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:3px;right:3px}
+
+/* ---- real screenshots ---- */
+.shot{max-width:960px;margin:54px auto 0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.13);box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 90px rgba(59,130,246,.13);background:#0A1120}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:13px 20px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line);background:rgba(255,255,255,.02)}
+.shot figcaption b{color:#E2E8F0}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:22px}
+@media(max-width:560px){.gal{grid-template-columns:1fr}}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}
+.gcard:hover{border-color:rgba(45,212,191,.45);transform:translateY(-4px)}
+.gcard img{display:block;width:100%;height:auto}
+.gcard .cap{padding:16px 20px 18px}
+.gcard h3{font-size:16.5px;margin-bottom:5px}
+.gcard p{color:var(--mut);font-size:14px}
+/* ---- scroll reveal ---- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .badge,.hero h1,.hero .en,.hero p.sub,.hero .dl,.hero .note,.hero .pills{animation:fadeUp .9s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation-delay:.08s}.hero .en{animation-delay:.14s}.hero p.sub{animation-delay:.2s}.hero .dl{animation-delay:.28s}.hero .note{animation-delay:.34s}.hero .pills{animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero *{animation:none}}
 section{padding:84px 0 6px;position:relative}
 h2{font-size:34px;font-weight:800;text-align:center;letter-spacing:.5px}
 .lead{color:var(--mut);text-align:center;max-width:800px;margin:12px auto 38px;font-size:16.5px}
@@ -161,6 +183,7 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
   <div class="sp"></div>
   <a class="nl" href="#problem">解决什么问题</a>
   <a class="nl" href="#features">功能</a>
+  <a class="nl" href="#shots">界面</a>
   <a class="nl" href="#faq">常见问题</a>
   <a class="nl" href="https://github.com/jxssz/MacGuard">GitHub</a>
   <a class="btn btn-p btn-s" href="#download" style="flex-direction:row">免费下载</a>
@@ -186,39 +209,22 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
     <span class="pill" style="background:#16A34A">MIT 开源 · 免费</span>
   </div>
 
-  <div class="mock" aria-label="进程守护面板示意">
-    <div class="mock-bar"><span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span><span>进程守护 · 概览</span></div>
-    <div class="mock-body">
-      <div class="side">
-        <div class="on">📊 概览</div><div>🧩 系统服务</div><div>📋 进程</div><div>🕘 操作记录</div><div>🔎 数据来源</div><div>⚙️ 设置</div>
-      </div>
-      <div class="main">
-        <div class="trio">
-          <div class="tcell"><div class="k">💾 Swap 使用</div><div class="v warn">2.4 <small>GB · 内存已过载</small></div></div>
-          <div class="tcell"><div class="k">🧠 可用内存</div><div class="v warn">18<small>%</small></div></div>
-          <div class="tcell"><div class="k">🌡️ 热降频</div><div class="v ok">100<small>% · 未降频</small></div></div>
-        </div>
-        <div style="margin-top:18px;color:var(--mut);font-size:12.5px">内存构成 · 16 GB</div>
-        <div class="membar"><i style="width:38%;background:#3B82F6"></i><i style="width:17%;background:#2DD4BF"></i><i style="width:12%;background:#A78BFA"></i><i style="width:21%;background:#FB923C"></i><i style="width:12%;background:#334155"></i></div>
-        <div class="memlbl"><span>应用 6.1G</span><span>缓存 2.7G</span><span>有线 1.9G</span><span>压缩 3.4G</span><span>空闲 1.9G</span></div>
-        <div class="svc"><div><div class="nm">MTLCompilerService</div><div class="ds">Metal.framework · GPU 着色器编译</div></div><div class="sp"></div><span class="cnt" style="color:var(--red)">27</span><span class="st st-r">已堆积</span></div>
-        <div class="svc"><div><div class="nm">SetStoreUpdateService</div><div class="ds">CascadeSets.framework · Biome 语义索引</div></div><div class="sp"></div><span class="cnt" style="color:var(--red)">19</span><span class="st st-r">已堆积</span></div>
-        <div class="svc"><div><div class="nm">🔁 持续抑制</div><div class="ds">每分钟巡查 · 超过 4 个自动清理</div></div><div class="sp"></div><span class="st st-g">已开启</span><span class="tgl"></span></div>
-      </div>
-    </div>
-  </div>
+  <figure class="shot rv">
+    <img src="assets/shot-overview.webp" alt="进程守护 MacGuard 概览页真实截图 — 健康三指标、内存构成与 CPU 占用前五" width="2200" height="1440" fetchpriority="high">
+    <figcaption><b>真实截图 · 概览页</b> —— 作者机器实测：健康三指标全绿（swap 0 GB、可用内存 78%、未降频），内存五段构成与 CPU 前五一屏看清；状态栏显示「上次清理 70 个 · 释放 470 MB · 持续抑制中」。</figcaption>
+  </figure>
 </div></div>
 
 <section id="problem"><div class="wrap">
   <h2>它解决什么<span class="grad-text">问题</span></h2>
   <p class="lead">macOS 有两个系统服务是「每来一条连接就新起一个进程、用完不回收」的，正常时只有几个，堆积时能攒到几十个，混在活动监视器的系统进程里根本看不出来。</p>
-  <table>
+  <table class="rv">
     <tr><th>服务</th><th>所属框架</th><th>干什么的</th></tr>
     <tr><td><code>SetStoreUpdateService</code></td><td>CascadeSets.framework</td><td>Biome 语义索引，支撑 Spotlight 语义搜索、Siri 建议、App Intents</td></tr>
     <tr><td><code>MTLCompilerService</code></td><td>Metal.framework</td><td>GPU 着色器编译，WindowServer、浏览器等所有 GPU 绘制共用</td></tr>
   </table>
   <div style="height:22px"></div>
-  <div class="steps">
+  <div class="steps rv">
     <div class="step"><b>🧩 进程堆积</b>越攒越多</div><div class="arrow">→</div>
     <div class="step"><b>💾 内存吃满</b>开始 swap 与压缩</div><div class="arrow">→</div>
     <div class="step hot"><b>🔥 发热发烫</b>压力升高</div><div class="arrow">→</div>
@@ -231,13 +237,26 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
 <section id="features"><div class="wrap">
   <h2>核心功能：<span class="grad-text">自动处理</span></h2>
   <p class="lead">监控只是手段，自动处理才是核心。不用盯着面板，不用手动点清理。</p>
-  <div class="grid">
+  <div class="grid rv">
     <div class="card"><div class="ic">🤖</div><h3>持续抑制（自动清理）</h3><p>开启后每分钟巡查一次，堆积总数超过 4 自动清理，在内存被吃满、机器发烫之前就把堆积压下去，全程不用人工干预。</p></div>
     <div class="card"><div class="ic">🧹</div><h3>两轮清扫 + 6 秒复查</h3><p>launchd 会在约 0.7 秒内把服务拉回来，只扫一轮只能「看起来清掉」。进程守护扫两轮、6 秒后复查回升数，结果可验证，不是清了个寂寞。</p></div>
     <div class="card"><div class="ic">📊</div><h3>健康三指标</h3><p>swap 使用量、内存压力可用百分比、热降频状态——三个数判断机器健不健康，一眼看出内存是否过载、是否已被热降频。</p></div>
     <div class="card"><div class="ic">📋</div><h3>进程归属与 Rosetta 检测</h3><p>CPU 前 18 进程带归属列：每个进程来自哪个 App 或系统组件一目了然；只有 x86_64 切片、靠 Rosetta 转译运行的应用会被单独提醒。</p></div>
     <div class="card"><div class="ic">🔒</div><h3>全本地运行</h3><p>没有任何网络请求代码，不上传、不埋点、不写日志文件；清理只结束两类系统子进程，不删文件、不改系统设置、不需要任何权限申请。</p></div>
     <div class="card"><div class="ic">🛡️</div><h3>菜单栏常驻</h3><p>盾牌矢量图标常驻菜单栏，自动适配深浅色；中英双语界面即时切换，支持开机自启（SMAppService 登录项）与关窗后台运行。</p></div>
+  </div>
+</div></section>
+
+<section id="shots"><div class="wrap">
+  <h2>真实<span class="grad-text">界面</span></h2>
+  <p class="lead">以下全部为作者机器上的真实截图（Apple M2 · macOS 27.2.1），未做任何修饰。截图时机器上正堆积着 70 个系统服务实例，持续抑制每分钟自动清理一次。</p>
+  <div class="gal">
+    <figure class="gcard rv"><img src="assets/shot-services.webp" alt="进程守护 系统服务页截图 — SetStoreUpdateService 48 个实例、MTLCompilerService 22 个实例，均已堆积" loading="lazy" width="2200" height="1440"><div class="cap"><h3>🧩 系统服务 — 堆积无所遁形</h3><p>两类堆积服务单独计数、标红警告：截图里 SetStoreUpdateService 已攒了 48 个实例、MTLCompilerService 22 个，合计 70 个——这就是风扇和发热的源头。</p></div></figure>
+    <figure class="gcard rv rv-d1"><img src="assets/shot-overview.webp" alt="进程守护 概览页截图 — 健康三指标与内存构成" loading="lazy" width="2200" height="1440"><div class="cap"><h3>📊 概览 — 三盏灯看健康</h3><p>内存够不够用、系统评估可用内存、散热与降频，三项各配判定依据与通俗解释；下面是内存五段构成和 CPU 占用前五，不用看懂曲线也能判断机器状态。</p></div></figure>
+    <figure class="gcard rv"><img src="assets/shot-processes.webp" alt="进程守护 进程页截图 — CPU 占用前 18 与归属列、Rosetta 转译提醒" loading="lazy" width="2200" height="1440"><div class="cap"><h3>📋 进程 — 每个进程都有归属</h3><p>CPU 前 18 带归属列：谁在吃 CPU、来自哪个 App 或系统组件一目了然；底部还会单独提醒靠 Rosetta 转译运行的 Intel 应用——效率减半，早发现早换原生版。</p></div></figure>
+    <figure class="gcard rv rv-d1"><img src="assets/shot-logs.webp" alt="进程守护 操作记录页截图 — 每次清理与 6 秒后复查的留档" loading="lazy" width="2200" height="1440"><div class="cap"><h3>🕘 操作记录 — 每次清理都留档</h3><p>清理与 6 秒后复查一条不少：结束 70 个、释放 477 MB、进程总数变化、耗时秒数全写明。清没清干净、回升正不正常，自己对账，不靠感觉。</p></div></figure>
+    <figure class="gcard rv"><img src="assets/shot-sources.webp" alt="进程守护 数据来源页截图 — 每个指标对应的命令与内核子系统" loading="lazy" width="2200" height="1440"><div class="cap"><h3>🔎 数据来源 — 出处全部摊开</h3><p>每个指标对应哪条系统命令、哪个内核子系统，两个服务的路径、标识、调用方都写得明明白白。不引用任何第三方数据，不搞黑盒分数。</p></div></figure>
+    <figure class="gcard rv rv-d1"><img src="assets/shot-settings.webp" alt="进程守护 设置页截图 — 主题、语言、持续抑制、开机自启动" loading="lazy" width="2200" height="1440"><div class="cap"><h3>⚙️ 设置 — 一页管完</h3><p>主题（跟随/白天/黑夜）、中英双语即时切换、立即清理、持续抑制开关、开机自启动、关窗仅收起——开启持续抑制后就可以彻底不用管它了。</p></div></figure>
   </div>
 </div></section>
 
@@ -253,7 +272,7 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
 </div></section>
 
 <section><div class="wrap">
-  <div class="cta">
+  <div class="cta rv">
     <h2>现在就让 Mac <span class="grad-text">安静下来</span></h2>
     <p class="lead" style="margin-bottom:28px">免费下载，解压即用。要求：macOS 14+ · Apple Silicon。</p>
     <div class="dl" style="margin-top:0">
@@ -267,5 +286,15 @@ footer{border-top:1px solid var(--line);margin-top:84px;padding:30px 0 42px;text
   进程守护 MacGuard · Process Guard — 本机采集，本地守护。<br>
   <a href="https://github.com/jxssz/MacGuard">GitHub</a> · <a href="https://github.com/jxssz/MacGuard/releases/tag/v1.0">v1.0 发布页</a> · <a href="https://github.com/jxssz/MacGuard/blob/main/README.en.md">English README</a> · MIT License © 2026 jxssz
 </div></footer>
+<script>
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 </body>
 </html>
