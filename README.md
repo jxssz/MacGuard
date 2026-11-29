@@ -8,7 +8,7 @@
 ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-333333?style=for-the-badge&logo=apple&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-5.9-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI%20%2B%20AppKit-0A84FF?style=for-the-badge&logo=swift&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.0-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.0-blue?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![On-device](https://img.shields.io/badge/data-on--device%20only-brightgreen?style=for-the-badge)
 ![Stars](https://img.shields.io/github/stars/jxssz/MacGuard?style=for-the-badge&logo=github)
@@ -207,7 +207,7 @@ open "进程守护.app"
 `build.sh` 做的事：
 
 1. `swiftc -O` 编译四个源文件（`MacGuardApp.swift`、`Metrics.swift`、`Monitor.swift`、`ContentView.swift`）
-2. 组装 `进程守护.app` 的标准目录结构并生成 `Info.plist`（Bundle ID `local.jinxiao.processguard`，版本 2.0，`LSUIElement` 菜单栏应用）
+2. 组装 `进程守护.app` 的标准目录结构并生成 `Info.plist`（Bundle ID `local.jinxiao.processguard`，版本 1.0，`LSUIElement` 菜单栏应用）
 3. 拷入 `AppIcon.icns` 与 `menubar-icon.svg`
 4. 用 ad-hoc 签名（`codesign --sign -`）临时签名
 
@@ -287,7 +287,6 @@ open "进程守护.app"
 - **清理后回升是正常现象**：两类服务由系统按需拉起，清理压的是堆积量，不是把服务关掉；想长期保持低位请开「持续抑制」
 - **仅 Apple 芯片**：构建目标写死 arm64，Intel 机型需要自行调整 `build.sh` 的 `-target`
 - **体检脚本入口**（`Monitor.runScript()`）目前写的是作者本机的一条脚本路径，其它机器上该入口不可用，属于待拆出的个人功能
-- 设置页「关于」里写的版本号（1.0）与 `Info.plist` 的 2.0 不一致，以 `Info.plist` 为准
 
 ---
 
