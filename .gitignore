@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+*.app
+ProcessGuard
+MacGuard
+makeicon
+maskicon
+
+# Build artifacts
+*.pkg
+*.dmg
+
+# Icon backup (keep out of repo)
+icon-backup-旧版/
+
+# Temporary
+*.tmp
