@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>进程守护 MacGuard — Mac 风扇狂转、发热发烫、卡顿？自动清理堆积进程，防内存过载 | Fix Mac Overheating & Loud Fans</title>
+<meta name="description" content="进程守护（MacGuard）是一款免费开源的 macOS 菜单栏工具，核心功能是自动处理因系统进程堆积引起的 Mac 性能下降、发热发烫与风扇狂转：专盯 SetStoreUpdateService 与 MTLCompilerService 两类无限堆积的系统服务，持续抑制自动清理，防止内存过载。Free open-source macOS menu-bar app that auto-fixes slowdowns, overheating and loud fans caused by piled-up system processes.">
+<meta name="keywords" content="Mac风扇狂转,Mac发热发烫,Mac卡顿,Mac内存不足,swap过高,MTLCompilerService,SetStoreUpdateService,Mac进程清理,Mac内存过载,进程守护,MacGuard,Process Guard,macOS,Apple Silicon,Mac overheating fix,Mac fan loud,Mac slow,macOS system monitor,menu bar app">
+<meta name="author" content="jxssz">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jxssz.github.io/MacGuard/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="进程守护 MacGuard">
+<meta property="og:title" content="进程守护 MacGuard — 自动处理 Mac 发热、风扇狂转与卡顿">
+<meta property="og:description" content="自动清理无限堆积的系统服务进程（SetStoreUpdateService / MTLCompilerService），防止内存过载引起的性能下降、发热发烫与风扇狂转。免费开源，macOS 14+，Apple Silicon。">
+<meta property="og:url" content="https://jxssz.github.io/MacGuard/">
+<meta property="og:image" content="https://jxssz.github.io/MacGuard/assets/banner.svg">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="进程守护 MacGuard — Fix Mac Overheating & Loud Fans">
+<meta name="twitter:description" content="Auto-clean piled-up macOS system processes (SetStoreUpdateService / MTLCompilerService) before they overload memory, overheat your Mac and spin up the fans. Free & open source.">
+<meta name="twitter:image" content="https://jxssz.github.io/MacGuard/assets/banner.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "进程守护 MacGuard (Process Guard)",
+  "alternateName": "MacGuard",
+  "description": "自动处理因进程堆积引起的 Mac 性能下降、发热发烫与风扇狂转，防止内存过载。Auto-fix Mac slowdowns, overheating and loud fans caused by piled-up system processes (SetStoreUpdateService / MTLCompilerService).",
+  "url": "https://jxssz.github.io/MacGuard/",
+  "downloadUrl": "https://github.com/jxssz/MacGuard/releases/tag/v1.0",
+  "softwareVersion": "1.0",
+  "operatingSystem": "macOS 14.0+",
+  "processorRequirements": "Apple Silicon (arm64)",
+  "applicationCategory": "UtilitiesApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "jxssz", "url": "https://github.com/jxssz" },
+  "codeRepository": "https://github.com/jxssz/MacGuard",
+  "programmingLanguage": "Swift"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Mac 风扇狂转、机身发热发烫，是怎么回事？","acceptedAnswer":{"@type":"Answer","text":"常见原因之一是系统进程堆积：某些服务进程越攒越多，内存被吃满后系统开始 swap 和内存压缩，CPU 与内存压力一起升高，机器就会发热、风扇狂转、甚至热降频卡顿。进程守护的持续抑制可自动清理这类堆积。"}},
+    {"@type":"Question","name":"MTLCompilerService 是什么？数量很多、占用高正常吗？","acceptedAnswer":{"@type":"Answer","text":"它是 Metal 框架的 GPU 着色器编译服务，每条连接新起一个进程、用完不回收，用久了能堆积几十个。清掉后系统会按需重新拉起，不影响使用。"}},
+    {"@type":"Question","name":"SetStoreUpdateService 是什么？占内存可以结束吗？","acceptedAnswer":{"@type":"Answer","text":"它是 CascadeSets / Biome 的语义索引服务，支撑 Spotlight 语义搜索和 Siri 建议，同样按连接起进程、不回收。可以结束堆积的实例，服务本身由系统按需重启，不会删任何索引文件。"}},
+    {"@type":"Question","name":"Mac 内存快满了、swap 使用量很高怎么办？","acceptedAnswer":{"@type":"Answer","text":"除了关掉不用的大应用，也要排查看不见的系统进程堆积——它们不在你打开的软件列表里，关应用关不掉它们。进程守护的健康三指标可一眼看出 swap、内存压力与热降频状态。"}},
+    {"@type":"Question","name":"清理完进程又回来了，是不是没清干净？","acceptedAnswer":{"@type":"Answer","text":"不是。这两类服务由 launchd 按需拉起，属正常机制。进程守护解决的是堆积失控：把数量从几十个压回个位数并长期保持低位。开启持续抑制后每分钟自动巡查，超限自动清理。"}},
+    {"@type":"Question","name":"进程守护收费吗？会联网上传数据吗？","acceptedAnswer":{"@type":"Answer","text":"完全免费、MIT 开源。全本地运行：不联网、不上传、不埋点，清理只结束两类系统子进程，不删文件、不改系统设置。"}}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0B1226;--bg2:#0E3A4A;--card:#111C33;--line:#1E2B4A;--txt:#E2E8F0;--mut:#94A3B8;--teal:#2DD4BF;--blue:#3B82F6;--sky:#7DD3FC;--green:#34D399;--orange:#FB923C;--pink:#F472B6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+a{color:var(--sky);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(11,18,38,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 0}
+.nav img{width:34px;height:34px}
+.nav b{font-size:18px}
+.nav span{color:var(--mut);font-size:13px}
+.nav .sp{flex:1}
+.btn{display:inline-block;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:.15s}
+.btn-p{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff}
+.btn-p:hover{opacity:.88}
+.btn-g{border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn-g:hover{border-color:var(--teal)}
+.hero{background:radial-gradient(600px 300px at 15% 0%,rgba(45,212,191,.25),transparent),radial-gradient(600px 300px at 90% 20%,rgba(244,114,182,.15),transparent),linear-gradient(135deg,var(--bg),var(--bg2) 55%,#1D4ED8);text-align:center;padding:72px 0 60px}
+.hero img.logo{width:120px;height:120px;filter:drop-shadow(0 12px 32px rgba(45,212,191,.35))}
+.hero h1{font-size:46px;font-weight:800;margin:18px 0 6px;letter-spacing:1px}
+.hero .en{color:var(--sky);letter-spacing:6px;font-weight:600;font-size:15px}
+.hero p.sub{max-width:760px;margin:20px auto 8px;font-size:19px;color:#CBD5E1}
+.hero p.sub b{color:#fff}
+.pills{margin:22px 0 30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{padding:6px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:#fff}
+.dl{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.dl .btn{font-size:16.5px;padding:14px 30px}
+.dl small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+section{padding:56px 0 8px}
+h2{font-size:28px;margin-bottom:8px}
+h2 .bar{color:var(--teal)}
+.lead{color:var(--mut);margin-bottom:26px;max-width:820px}
+.chain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;font-size:16.5px;text-align:center}
+.chain b{color:var(--orange)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:17.5px;margin-bottom:8px}
+.card p,.card li{color:var(--mut);font-size:14.5px}
+.card ul{padding-left:18px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+th{background:#0F2A3D;color:#fff}
+td{color:var(--mut)}td:first-child{color:var(--txt)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+details p{color:var(--mut);margin-top:8px;font-size:14.5px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 40px;text-align:center;color:var(--mut);font-size:13.5px}
+@media(max-width:640px){.hero h1{font-size:34px}.hero p.sub{font-size:16.5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <img src="assets/logo.svg" alt="进程守护 MacGuard Logo">
+  <b>进程守护</b><span>MacGuard · Process Guard</span>
+  <div class="sp"></div>
+  <a class="btn btn-g" href="https://github.com/jxssz/MacGuard">GitHub 仓库</a>
+  <a class="btn btn-p" href="#download">免费下载</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <img class="logo" src="assets/logo.svg" alt="进程守护 MacGuard — Mac 进程堆积自动清理工具">
+  <h1>进程守护 MacGuard</h1>
+  <div class="en">PROCESS GUARD FOR MAC</div>
+  <p class="sub"><b>核心功能：自动处理因进程堆积引起的 Mac 性能下降、发热发烫与风扇狂转。</b><br>系统服务进程无限堆积会悄悄吃满内存，等你察觉时已经卡顿、发烫、风扇起飞。进程守护常驻菜单栏盯着它们，在失控前自动清理，防止内存过载把机器拖垮。</p>
+  <div class="pills">
+    <span class="pill" style="background:#0EA5E9">macOS 14+</span>
+    <span class="pill" style="background:#7C3AED">Apple Silicon</span>
+    <span class="pill" style="background:#059669">零联网 · 零上传</span>
+    <span class="pill" style="background:#EA580C">SwiftUI 原生</span>
+    <span class="pill" style="background:#16A34A">MIT 开源 · 免费</span>
+  </div>
+  <div class="dl" id="download">
+    <a class="btn btn-p" href="https://github.com/jxssz/MacGuard/releases/download/v1.0/ProcessGuard-1.0.dmg">⬇ 下载 DMG<small>ProcessGuard-1.0.dmg · 0.77 MB · 推荐</small></a>
+    <a class="btn btn-g" href="https://github.com/jxssz/MacGuard/releases/download/v1.0/ProcessGuard-1.0.pkg">⬇ 下载 PKG<small>ProcessGuard-1.0.pkg · 0.5 MB</small></a>
+  </div>
+  <p class="note">v1.0 · 免费开源 · ad-hoc 签名，首次打开如被拦截请右键 →「打开」 · <a href="https://github.com/jxssz/MacGuard/releases/tag/v1.0">查看发布页</a></p>
+</div></div>
+
+<section><div class="wrap">
+  <h2><span class="bar">|</span> 它解决什么问题</h2>
+  <p class="lead">macOS 有两个系统服务是「每来一条连接就新起一个进程、用完不回收」的，正常时只有几个，堆积时能攒到几十个，每个都占着内存和进程表，混在活动监视器的系统进程里根本看不出来。</p>
+  <table>
+    <tr><th>服务</th><th>所属框架</th><th>干什么的</th></tr>
+    <tr><td><code>SetStoreUpdateService</code></td><td>CascadeSets.framework</td><td>Biome 语义索引，支撑 Spotlight 语义搜索、Siri 建议、App Intents</td></tr>
+    <tr><td><code>MTLCompilerService</code></td><td>Metal.framework</td><td>GPU 着色器编译，WindowServer、浏览器等所有 GPU 绘制共用</td></tr>
+  </table>
+  <div style="height:16px"></div>
+  <div class="chain">堆积的代价是一条连锁反应：<b>进程越攒越多 → 内存被吃满、开始 swap 和压缩 → CPU 与内存压力升高 → 机身发热发烫 → 风扇狂转、触发热降频 → 整机卡顿掉帧。</b>进程守护在链条源头把堆积压住，内存不被吃满，发热和风扇也就不会被点起来。</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="bar">|</span> 核心功能：自动处理</h2>
+  <p class="lead">监控只是手段，自动处理才是核心。不用盯着面板，不用手动点清理。</p>
+  <div class="grid">
+    <div class="card"><h3>🤖 持续抑制（自动清理）</h3><p>开启后每分钟巡查一次，堆积总数超过 4 自动清理，在内存被吃满、机器发烫之前就把堆积压下去，全程不用人工干预。</p></div>
+    <div class="card"><h3>🧹 两轮清扫 + 6 秒复查</h3><p>launchd 会在约 0.7 秒内把服务拉回来，只扫一轮只能「看起来清掉」。进程守护扫两轮、6 秒后复查回升数，结果可验证。</p></div>
+    <div class="card"><h3>📊 健康三指标</h3><p>swap 使用量、内存压力可用百分比、热降频状态（CPU_Speed_Limit）——三个数判断机器健不健康，一眼看出内存是否过载、是否已被热降频。</p></div>
+    <div class="card"><h3>📋 进程归属与 Rosetta 检测</h3><p>CPU 前 18 进程带归属列：每个进程来自哪个 App 或系统组件一目了然；只有 x86_64 切片、靠 Rosetta 转译运行的应用会被单独提醒。</p></div>
+    <div class="card"><h3>🔒 全本地运行</h3><p>没有任何网络请求代码，不上传、不埋点、不写日志文件；清理只结束两类系统子进程，不删文件、不改系统设置、不需要任何权限申请。</p></div>
+    <div class="card"><h3>🛡️ 菜单栏常驻</h3><p>盾牌矢量图标常驻菜单栏，自动适配深浅色；中英双语界面即时切换，支持开机自启（SMAppService 登录项）与关窗后台运行。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="bar">|</span> 常见问题</h2>
+  <p class="lead">Mac fan loud &amp; overheating? MTLCompilerService / SetStoreUpdateService piling up? 先看这里。</p>
+  <details><summary>Mac 风扇狂转、机身发热发烫，是怎么回事？</summary><p>常见原因之一是系统进程堆积：某些服务进程越攒越多，内存被吃满后系统开始 swap 和内存压缩，CPU 与内存压力一起升高，机器就会发热、风扇狂转、甚至热降频卡顿。打开进程守护看「系统服务」页签，如果两类服务数量已经标红，就是它在作怪，清理或开启持续抑制即可。</p></details>
+  <details><summary>MTLCompilerService 是什么？数量很多、占用高正常吗？</summary><p>它是 Metal 框架的 GPU 着色器编译服务，WindowServer、浏览器等所有做 GPU 绘制的程序共用。问题在于它「每条连接新起一个进程、用完不回收」，用久了能堆积几十个。单个不高、成堆就是负担，清掉后系统会按需重新拉起，不影响使用。</p></details>
+  <details><summary>SetStoreUpdateService 是什么？占内存可以结束吗？</summary><p>它是 CascadeSets / Biome 的语义索引服务，支撑 Spotlight 语义搜索和 Siri 建议，同样是按连接起进程、不回收。可以结束：结束的只是堆积的实例，服务本身由系统按需重启，不会删任何索引文件。</p></details>
+  <details><summary>Mac 内存快满了、swap 使用量很高怎么办？</summary><p>先看进程守护概览页的健康三指标：swap 大于 0 说明内存已经不够用在往硬盘倒腾。除了关掉不用的大应用，也要排查这类看不见的系统进程堆积——它们不在你打开的软件列表里，关应用关不掉它们。</p></details>
+  <details><summary>清理完进程又回来了，是不是没清干净？</summary><p>不是。这两类服务由 launchd 按需拉起，有程序连接就会重新出现，属正常机制。进程守护解决的是「堆积失控」：把数量从几十个压回个位数并长期保持低位，而不是让它永远为零。开启「持续抑制」后每分钟自动巡查，超限自动清理。</p></details>
+  <details><summary>清理会不会误伤其它进程、删我的文件？收费吗？</summary><p>不会。清理范围严格限定在 SetStoreUpdateService 与 MTLCompilerService 两类系统子进程，不结束任何用户应用，不删文件、不改系统设置。软件完全免费，MIT 协议开源，全程本机运行、不联网不上传。</p></details>
+</div></section>
+
+<section><div class="wrap" style="text-align:center">
+  <h2><span class="bar">|</span> 现在就让 Mac 安静下来</h2>
+  <p class="lead" style="margin:0 auto 24px">免费下载，解压即用。要求：macOS 14+ · Apple Silicon。</p>
+  <div class="dl">
+    <a class="btn btn-p" href="https://github.com/jxssz/MacGuard/releases/download/v1.0/ProcessGuard-1.0.dmg">⬇ 下载 DMG（0.77 MB）</a>
+    <a class="btn btn-g" href="https://github.com/jxssz/MacGuard">⭐ GitHub 开源仓库</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  进程守护 MacGuard · Process Guard — 本机采集，本地守护。<br>
+  <a href="https://github.com/jxssz/MacGuard">GitHub</a> · <a href="https://github.com/jxssz/MacGuard/releases/tag/v1.0">v1.0 发布页</a> · <a href="https://github.com/jxssz/MacGuard/blob/main/README.en.md">English README</a> · MIT License © 2026 jxssz
+</div></footer>
+</body>
+</html>
