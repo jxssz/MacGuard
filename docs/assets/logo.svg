@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#60A5FA"/>
+    </linearGradient>
+    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9F1FB"/>
+    </linearGradient>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <path d="M512 268 C576 306 652 332 736 342 L736 512 C736 636 648 716 512 754 C376 716 288 636 288 512 L288 342 C372 332 448 306 512 268 Z" fill="url(#sg)"/>
+  <path d="M512 322 C562 352 622 374 688 382 L688 510 C688 606 622 668 512 700 C402 668 336 606 336 510 L336 382 C402 374 462 352 512 322 Z" fill="url(#ig)"/>
+  <polyline points="404,512 458,512 484,464 512,556 540,446 566,512 620,512" fill="none" stroke="#FFFFFF" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
