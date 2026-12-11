@@ -300,4 +300,6 @@ Released under the [MIT License](LICENSE).
 
 **Process Guard** — collected on-device, guarded on-device.
 
+Author's blog: [行不由径 (Xing Bu You Jing)](https://blog.jxihub.cn) — firsthand notes on AI tools, indie development and self-hosting (in Chinese).
+
 </div>

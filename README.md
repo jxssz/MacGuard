@@ -300,4 +300,6 @@ open "进程守护.app"
 
 **进程守护 · Process Guard** — 本机采集，本地守护。
 
+作者博客：[行不由径](https://blog.jxihub.cn) — AI 工具、独立开发与自托管的实测记录。
+
 </div>
